@@ -168,3 +168,30 @@ when@prod:
 ```
 
 Authors then type `${#if optional_funding}` … `${#endif optional_funding}` in the `.docx` (one marker per paragraph).
+
+## Runtime settings (REQ-RUNTIME-004)
+
+**None DB-capable; every setting is env-only, so the bundle has no settings port, no Instance Settings section and no
+`runtime_settings` option.** This is the documentation-only path of REQ-RUNTIME-004 (rule 6).
+
+The bundle merges data into `.docx` templates and can evaluate expressions and loops found in them. Its limits and
+switches are the **security controls** of that sandbox (DoS guards and path guards, fail-closed); a value from the
+database could raise or lift them, so they never come from it. The delimiters are the syntax the template authors
+type and the parser is built from them at container build (compile-time wiring). The bundle has no database of its
+own and must work without one.
+
+| Key | Type | Default | Secret | Env-only | Why env-only |
+| --- | --- | --- | --- | --- | --- |
+| `timeout` | int (s) | `180` | no | yes | **security control**: wall-clock deadline of one merge (DoS guard, REQ-RUNTIME-001) |
+| `allowed_roots`, `path_allowlist_required` | list / bool | `[]` / `false` | no | yes | **security control**: which directories templates, images and output may use |
+| `html_image_max_bytes` | int | `5242880` | no | yes | **security control**: largest decoded `data:` image (larger ones are dropped) |
+| `loops.max_iterations`, `loops.max_total_iterations`, `loops.max_output_bytes` | int | `1000` / `10000` / `33554432` | no | yes | **security control**: loop expansion budgets (DoS guards, fail-closed) |
+| `conditional_expressions.max_length`, `.max_markers`, `.max_depth`, `.max_evaluations` | int | `500` / `2000` / `32` / `100000` | no | yes | **security control**: expression sandbox budgets (DoS guards, fail-closed) |
+| `loops.enabled`, `conditional_expressions.enabled` | bool | `false` | no | yes | **security control** and wiring: whether template content is evaluated at all |
+| `conditional_expressions.on_error` | enum | `exception` | no | yes | **security control**: fail-closed behaviour (`exception`) versus `hide` / `keep` |
+| `conditional_expressions.functions.allow`, `.functions.deny` | list | `null` / `[]` | no | yes | **security control**: functions the sandbox exposes |
+| `conditional_expressions.timezone` | string\|null | `null` | no | yes | parameter of the sandboxed evaluator (date functions), fixed at build with the rest of its configuration |
+| `macro_opening`, `macro_closing` | string | `${` / `}` | no | yes | compile-time wiring: placeholder syntax the template authors type |
+| `conditional_{if,endif,elseif,else}_{opening,closing}`, `loop_{for,endfor}_{opening,closing}` | string | `${#…` / `}` | no | yes | compile-time wiring: marker syntax built into the parser |
+
+The bundle owns no secret, stores nothing and makes no outbound request.

@@ -47,6 +47,13 @@ All notable changes are documented here using [Keep a Changelog](https://keepach
 
 ## [Unreleased]
 
+### Documentation
+
+- REQ-RUNTIME-004: new "Runtime settings" section in docs/CONFIGURATION.md. None of the settings is DB-capable: the
+  timeout, path guards and loop / expression budgets are security controls of the template sandbox, and the delimiters,
+  switches and timezone are compile-time wiring, so the bundle has no settings port and no `runtime_settings` option.
+  No code change.
+
 ## [1.9.2] - 2026-12-13
 
 ### Changed
