@@ -47,6 +47,11 @@ All notable changes are documented here using [Keep a Changelog](https://keepach
 
 ## [Unreleased]
 
+### Changed
+
+- REQ-CS-006: the inline `@phpstan-ignore frankenphp.worker.noSetErrorExceptionHandler` in `ConditionalExpressionEvaluator`
+  now carries its reason and is listed in docs/FRANKENPHP-WORKER-AUDIT.md. Comment only, no behaviour change.
+
 ### Documentation
 
 - REQ-RUNTIME-004: new "Runtime settings" section in docs/CONFIGURATION.md. None of the settings is DB-capable: the

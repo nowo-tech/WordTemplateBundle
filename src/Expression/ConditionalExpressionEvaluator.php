@@ -166,7 +166,7 @@ final readonly class ConditionalExpressionEvaluator
         $this->assertKnownNames($parsed, $expression, array_keys($variables));
 
         // Scoped to this call and always restored in finally (same pattern as ExpressionLanguage's own "matches").
-        // @phpstan-ignore frankenphp.worker.noSetErrorExceptionHandler
+        // @phpstan-ignore frankenphp.worker.noSetErrorExceptionHandler (scoped handler restored in finally)
         set_error_handler(static function (int $severity, string $message): never {
             throw new ErrorException($message, 0, $severity);
         });

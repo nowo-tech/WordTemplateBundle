@@ -19,6 +19,7 @@
   - [W-01 — PHPWord `Html` keeps the last parsed `<style>` sheet in a static property (Medium)](#w-01--phpword-html-keeps-the-last-parsed-style-sheet-in-a-static-property-medium)
   - [W-02 — PHPWord temporary template copies are not always removed (Low)](#w-02--phpword-temporary-template-copies-are-not-always-removed-low)
   - [W-03 — Timeout is cooperative, and restoring `set_time_limit()` restarts the budget (Low)](#w-03--timeout-is-cooperative-and-restoring-set_time_limit-restarts-the-budget-low)
+- [Inline PHPStan ignores (REQ-CS-006)](#inline-phpstan-ignores-req-cs-006)
 - [Kept-alive kernel test (REQ-RUNTIME-002)](#kept-alive-kernel-test-req-runtime-002)
 - [Usage recommendations in worker mode](#usage-recommendations-in-worker-mode)
 - [Re-audit triggers](#re-audit-triggers)
@@ -85,6 +86,14 @@ Per-call objects: `TemplateProcessorBridge` (one per call, local variable), `Con
 - **Status:** Accepted — no state leaks (the limit is restored); a single PHPWord call cannot be interrupted in-process. Deployment limits above apply.
 
 No other findings. `PhpWord\Settings::setOutputEscapingEnabled(true)` is always paired with a restore in `finally` (`:75`, `:80`, `:141`), so the global PHPWord setting does not leak between requests.
+
+## Inline PHPStan ignores (REQ-CS-006)
+
+`ignoreErrors` stays empty. The only inline ignore is the owner exception (2026-11-07) of rule 4:
+
+| File | Identifier | Why the rule cannot be met |
+|------|------------|----------------------------|
+| `src/Expression/ConditionalExpressionEvaluator.php` (`evaluateValue()`) | `frankenphp.worker.noSetErrorExceptionHandler` | Symfony ExpressionLanguage turns PHP warnings (for example from `matches`) into exceptions only through an error handler, so the evaluation needs one. The handler is installed for that single `evaluate()` call and always restored with `restore_error_handler()` in `finally`, so nothing leaks to the next request in a kept-alive worker (covered by the kept-alive kernel test). |
 
 ## Kept-alive kernel test (REQ-RUNTIME-002)
 
