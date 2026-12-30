@@ -71,6 +71,7 @@ With those defaults, scalar placeholders look like `${client_name}` and conditio
 - [Context types (summary)](#context-types-summary)
 - [Listing placeholders and conditional blocks](#listing-placeholders-and-conditional-blocks)
 - [Using it from a DDD / hexagonal application](#using-it-from-a-ddd--hexagonal-application)
+  - [Known limitations](#known-limitations)
 - [Combining with HtmlToWordBundle](#combining-with-htmltowordbundle)
 - [Forms in host apps and demos (REQ-TWIG-005)](#forms-in-host-apps-and-demos-req-twig-005)
 
