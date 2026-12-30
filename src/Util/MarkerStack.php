@@ -102,6 +102,7 @@ final class MarkerStack
     public function pop(): array
     {
         /** @var OpenMarker $open */
+        // @igor-ignore - Per-scan state object, never a shared service.
         $open = array_pop($this->stack);
 
         return $open;
