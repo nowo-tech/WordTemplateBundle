@@ -8,6 +8,7 @@ use Nowo\WordTemplateBundle\Exception\ConditionalExpressionException;
 use Nowo\WordTemplateBundle\Expression\ConditionalExpressionErrorMode;
 use Nowo\WordTemplateBundle\Expression\ConditionalExpressionEvaluator;
 use Nowo\WordTemplateBundle\Expression\ConditionalExpressionReport;
+use Nowo\WordTemplateBundle\Expression\ExpressionMap;
 use Nowo\WordTemplateBundle\Expression\ExpressionVariables;
 use Nowo\WordTemplateBundle\Expression\LoopSettings;
 use Nowo\WordTemplateBundle\Util\ConditionalExpressionApplicator;
@@ -134,7 +135,7 @@ final class LoopApplicatorTest extends TestCase
         yield 'nested product too large' => [self::doc('${#for a in xs}', '${#for b in xs}', '${b}', '${#endfor}', '${#endfor}'), ['xs' => range(1, 3)], 'exceed the allowed 5 iterations'];
         yield 'unknown placeholder key' => [self::doc('${#for x in xs}', '${x.nope}', '${#endfor}'), ['xs' => [['a' => 1]]], 'unknown variable "x.nope"'];
         yield 'placeholder of a list' => [self::doc('${#for x in xs}', '${x}', '${#endfor}'), ['xs' => [[1, 2]]], 'holds a array, not a printable value'];
-        yield 'placeholder of a map' => [self::doc('${#for x in xs}', '${x}', '${#endfor}'), ['xs' => [['a' => 1]]], 'holds a Nowo\WordTemplateBundle\Expression\ExpressionMap'];
+        yield 'placeholder of a map' => [self::doc('${#for x in xs}', '${x}', '${#endfor}'), ['xs' => [['a' => 1]]], 'holds a ' . ExpressionMap::class];
         yield 'missing list index' => [self::doc('${#for x in xs}', '${x[3]}', '${#endfor}'), ['xs' => [[1]]], 'unknown variable "x[3]"'];
     }
 
