@@ -7,8 +7,10 @@ namespace Nowo\WordTemplateBundle\Tests\Integration;
 use Nowo\WordTemplateBundle\Exception\ConditionalExpressionException;
 use Nowo\WordTemplateBundle\Expression\BuiltinExpressionFunctions;
 use Nowo\WordTemplateBundle\Expression\ConditionalExpressionEvaluator;
+use Nowo\WordTemplateBundle\Model\ConditionalBlock;
 use Nowo\WordTemplateBundle\Processor\WordTemplateProcessor;
 use Nowo\WordTemplateBundle\Result\ProcessedDocument;
+use Nowo\WordTemplateBundle\Tests\Fixtures\Conditionals\InvoiceStatus;
 use PhpOffice\PhpWord\IOFactory;
 use PhpOffice\PhpWord\PhpWord;
 use PhpOffice\PhpWord\Settings;
@@ -54,8 +56,8 @@ use const PREG_SET_ORDER;
 final class ExpressionConditionalsUsageDocTest extends TestCase
 {
     private const PRELUDE = [
-        'use Nowo\WordTemplateBundle\Model\ConditionalBlock;',
-        'use Nowo\WordTemplateBundle\Tests\Fixtures\Conditionals\InvoiceStatus;',
+        'use ' . ConditionalBlock::class . ';',
+        'use ' . InvoiceStatus::class . ';',
     ];
 
     /**
