@@ -5,10 +5,13 @@ declare(strict_types=1);
 namespace Nowo\WordTemplateBundle\DependencyInjection;
 
 use Nowo\WordTemplateBundle\Expression\ExpressionFunctionProviderInterface;
+use Symfony\Component\Config\Definition\Exception\InvalidConfigurationException;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\Extension;
 use Symfony\Component\DependencyInjection\Loader\YamlFileLoader;
+
+use function is_bool;
 
 /**
  * Loads the bundle services and exposes the processed {@code nowo_word_template} configuration as container parameters.
@@ -27,6 +30,10 @@ final class WordTemplateExtension extends Extension
         $loader->load('services.yaml');
 
         $config = $this->processConfiguration(new Configuration(), $configs);
+        // An environment variable is a placeholder string here: the check of allowed_roots in Configuration cannot see its value.
+        if (!is_bool($config['path_allowlist_required'])) {
+            throw new InvalidConfigurationException('"nowo_word_template.path_allowlist_required" must be a literal true or false (or a %parameter% that holds one): it is checked while the container is built, so an environment variable such as "%env(bool:NAME)%" is refused. To set it per environment, use when@<env> or config/packages/<env>/.');
+        }
 
         $container->setParameter(Configuration::ALIAS . '.timeout', $config['timeout']);
         $container->setParameter(Configuration::ALIAS . '.allowed_roots', $config['allowed_roots']);

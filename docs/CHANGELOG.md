@@ -47,6 +47,13 @@ All notable changes are documented here using [Keep a Changelog](https://keepach
 
 ## [Unreleased]
 
+### Fixed
+
+- **`path_allowlist_required` takes a literal value.** It is checked while the container is built, so the value of an environment
+  variable (`%env(bool:NAME)%`) was not taken into account and an empty `allowed_roots` was accepted. The build now stops with a
+  message that names the option. A literal, or a `%parameter%` that holds a literal, works as before. See
+  [UPGRADING](UPGRADING.md#unreleased).
+
 ### Changed
 
 - Dependency updates (2026-12) and the code/test fixes the new tool versions require; no runtime change.
