@@ -3,6 +3,7 @@
 ## Table of contents
 
 - [Unreleased](#unreleased)
+- [To 1.9.3](#to-193)
 - [To 1.9.2](#to-192)
 - [To 1.9.1](#to-191)
 - [To 1.9.0](#to-190)
@@ -48,6 +49,14 @@
 - [From pre-release snapshots](#from-pre-release-snapshots)
 
 ## Unreleased
+
+## To 1.9.3
+
+From **1.9.2**:
+
+```bash
+composer update nowo-tech/word-template-bundle
+```
 
 From **1.9.2**. Nothing to do when `path_allowlist_required` is unset, a literal or a `%parameter%` that holds a literal.
 
