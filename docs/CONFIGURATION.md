@@ -6,7 +6,7 @@ Root key: `nowo_word_template`.
 |--------|---------|-------------|
 | `timeout` | `180` | Wall-clock timeout in seconds for `WordTemplateProcessor::process()`. Applied as a **cooperative deadline** between merge phases and as PHP `set_time_limit`. Prefer `%env(int:PROCESS_TIMEOUT)%` (shared Nowo default **180**). Keep PHP `max_execution_time` and the HTTP server write timeout **above** this value (FrankenPHP / **REQ-RUNTIME-001**). |
 | `allowed_roots` | `[]` | Absolute directories that template, `ImageSource`, output paths and local `<img src>` paths inside `HtmlContent` must stay under (resolved with `realpath`, so `..` and symlinks cannot escape). Empty = unrestricted for templates / `ImageSource` / output (BC), but local image paths in `HtmlContent` are then **dropped**. Set it in production. |
-| `path_allowlist_required` | `false` | When `true`, an empty `allowed_roots` is a configuration error (fail-closed). The Flex recipe enables it under `when@prod`. |
+| `path_allowlist_required` | `false` | When `true`, an empty `allowed_roots` is a configuration error (fail-closed). The Flex recipe enables it under `when@prod`. Literal value only: `%env(...)%` is refused |
 | `html_image_max_bytes` | `5242880` | Maximum decoded size (bytes) of one `data:` image inside `HtmlContent`; larger images are dropped. |
 | `macro_opening` | `${` | Opening characters for placeholders (must match what authors type in Word). |
 | `macro_closing` | `}` | Closing characters for placeholders. |

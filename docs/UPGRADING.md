@@ -49,6 +49,15 @@
 
 ## Unreleased
 
+From **1.9.2**. Nothing to do when `path_allowlist_required` is unset, a literal or a `%parameter%` that holds a literal.
+
+**`path_allowlist_required` as an environment variable** (`%env(bool:NAME)%`), directly or through a parameter: the build now stops
+with `"nowo_word_template.path_allowlist_required" must be a literal true or false`. Until now the option had no effect with a
+variable: an empty `allowed_roots` was accepted, and templates, images and output could use any directory. Write `true` or `false`,
+in `when@<env>` or `config/packages/<env>/` if you need it per environment. With `true`, `allowed_roots` needs at least one
+directory. **A file outside those directories is refused at run time:** list the directories that your application uses before you
+deploy.
+
 ## To 1.9.2
 
 From **1.9.1**:
